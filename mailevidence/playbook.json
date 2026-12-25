@@ -1,0 +1,8 @@
+{
+ "auth authentication dkim spf dmarc alignment":"Compare the From domain and identifiers. Validate the receiving gateway. Current DNS cannot establish historical delivery.",
+ "payment change urgency fraud credential request":"Verify payment or login requests using a previously known phone number. Escalate suspected financial fraud.",
+ "pdf action archive office macro executable attachment clamav yara":"Review file type, scanner coverage and overlapping evidence. A keyword alone does not prove executable content.",
+ "url link domain qr phishing":"Compare displayed and destination domains without following the link. Check for private tokens before any lookup.",
+ "intelligence hit risk score":"Check the observation date, provider and contradictory results. A score is a triage priority.",
+ "review case evidence":"Verify stored hashes, record uncertainty and document the disposition."
+}

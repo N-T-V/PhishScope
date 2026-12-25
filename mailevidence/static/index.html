@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MailEvidence · Email investigation</title><link rel="icon" href="/static/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <div class="brand"><img class="mark" alt="" src="/static/mark.svg" width="40" height="40"><div><strong>MailEvidence</strong><small>EMAIL FORENSICS</small></div></div>
+  <nav aria-label="Main navigation">
+    <button class="nav active" data-page="overview"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg> Overview</button>
+    <button class="nav" data-page="review"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14l3-10h12l3 10v6H3z M3 14h5l2 3h4l2-3h5"/></svg> Review queue</button>
+    <button class="nav" data-page="cases"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h7l2 2h9v12H3z M3 6V4h6l2 2"/></svg> Investigations</button>
+    <button class="nav" data-page="indicators"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M15 15l6 6"/></svg> IOC explorer</button>
+    <button class="nav" data-page="activity"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5a3 3 0 1 0 6 0 3 3 0 1 0-6 0 M2 18a3 3 0 1 0 6 0 3 3 0 1 0-6 0 M16 18a3 3 0 1 0 6 0 3 3 0 1 0-6 0 M10 8l-4 7 M14 8l4 7 M8 18h8"/></svg> Correlation</button>
+    <button class="nav" data-page="settings"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v5m8-5v5M5 8h14v3a7 7 0 0 1-14 0z M12 18v4"/></svg> Integrations</button>
+    <button class="nav" data-page="models"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6 M10 3v7L4 20q-1 1 1 1h14q2 0 1-1l-6-10V3M8 15h8"/></svg> Model lab</button>
+  </nav>
+  <button class="secondary" id="theme">Cream mode</button><div class="sidebar-bottom"><div class="local"><span class="dot"></span> Local-first mode</div><small>External lookups require approval.<br>Version 5.0.0rc1</small></div>
+</aside>
+<main>
+<header class="topbar"><div><span class="eyebrow">ANALYST WORKSPACE</span><h1 id="page-title">Overview</h1></div><button class="primary" id="new-analysis">+ New analysis</button></header>
+<section id="overview" class="page">
+  <div id="priority-strip" class="priority-strip" hidden>
+    <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l9 4v6c0 5-5 9-9 10-4-1-9-5-9-10V6z M12 7v5m0 4v.1"/></svg>
+    <div><strong id="priority-heading"></strong><div id="priority-note"></div></div>
+    <button id="priority-link" type="button"></button>
+  </div>
+  <div class="stats" id="stats" aria-label="Investigation statistics"></div>
+  <div class="panels">
+    <div class="panel">
+      <div class="panel-head"><h2>Analyze email</h2><span class="badge neutral">Offline by default</span></div>
+      <form id="upload-form">
+        <label class="dropzone" id="dropzone" for="upload-files"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V3 M6 9l6-6 6 6 M4 15v5h16v-5"/></svg><strong>Drop emails here or browse files</strong><span>.eml, .mbox, .msg, .mime, .txt</span><span class="muted">Up to 12 files · 16 MiB total</span><input type="file" id="upload-files" multiple accept=".eml,.mbox,.msg,.mime,.txt,.rfc822" required></label>
+        <div id="chosen-files" class="muted file-list"></div>
+        <label class="check"><input type="checkbox" id="deep"> Enable optional static scanners <span class="muted">(may take longer)</span></label>
+        <button class="primary full" id="analyze-button" type="submit">Start analysis</button>
+        <p id="upload-status" class="status" role="status"></p>
+      </form>
+    </div>
+    <div class="panel"><div class="panel-head"><h2>Risk distribution</h2></div><div class="distribution"><div class="dial"><svg aria-hidden="true" viewBox="0 0 120 120"><circle cx="60" cy="60" r="51" fill="none" stroke="var(--line)" stroke-width="11"/><g id="segments" transform="rotate(-90 60 60)"></g></svg><div id="queue"></div></div><div id="risk-bars"></div></div><p class="muted small">Scores prioritize review. Check scanner coverage before closing a case.</p></div>
+  </div>
+  <div class="panel"><div class="panel-head"><h2>Recent investigations</h2><button class="ghost" id="view-all">View all →</button></div><div id="recent"></div></div>
+<div id="trend"></div><div class="footline"><span id="pulse"></span><button class="ghost" id="to-review">Review queue →</button></div></section>
+<section id="review" class="page hidden">
+<div class="panel"><div class="panel-head"><h2>Active investigations</h2><button id="review-refresh" class="secondary">Refresh</button></div>
+<p id="model-health" class="muted"></p>
+<div class="review-stats" id="review-stats"></div>
+<p class="muted">Latest 500 open or investigating cases. Counts reflect workload, not verified accuracy. SVM comparisons use a 25-point rule cutoff and an experimental ±0.50 review band.</p>
+<label for="review-filter">Show cases</label>
+<select id="review-filter"><option>All active</option><option>Added reviews</option><option>V5 flags</option><option>V5 incomplete</option><option>Priority review</option><option>Manual review</option><option value="Disagreements">Rules vs SVM</option><option>Section differences</option><option>Model differences</option><option>Near boundary</option><option>Standard triage</option></select>
+<label class="check"><input type="checkbox" id="group" checked> Group identical messages with matching review results</label><p id="group-count" class="muted"></p><div id="review-table"></div></div></section>
+<section id="cases" class="page hidden">
+  <div class="panel"><div class="panel-head"><h2>Investigation cases</h2></div>
+    <div class="filters"><input id="case-search" placeholder="Search subject, sender or filename" aria-label="Search cases"><select id="risk-filter" aria-label="Filter by risk"><option value="">All risk levels</option><option>low</option><option>medium</option><option>high</option><option>critical</option></select><button class="secondary" id="case-refresh">Refresh</button></div>
+    <div id="bulk"></div><div id="case-list"></div>
+  </div>
+</section>
+<section id="detail" class="page hidden"><button id="back" class="ghost">← All investigations</button><div id="case-detail"></div></section>
+<section id="indicators" class="page hidden">
+  <div class="panel"><div class="panel-head"><h2>Indicators of compromise</h2></div><p class="muted">Indicators are defanged to prevent accidental navigation. Shared indicators are relationships, not proof of a common attacker.</p>
+    <div class="filters"><input id="ioc-search" placeholder="Search indicator" aria-label="Search indicators"><button id="ioc-refresh" class="secondary">Search</button></div><div id="ioc-list"></div></div>
+</section>
+<section id="activity" class="page hidden"><div id="history"></div></section>
+<section id="settings" class="page hidden">
+  <div id="quotas"></div><div class="panel"><div class="panel-head"><h2>Available integrations</h2><button id="status-refresh" class="secondary">Check availability</button></div><p class="muted">Local scanning tools are optional. Missing tools never count as a clean scan.</p><div id="integration-list"></div></div>
+  <div class="panel"><div class="panel-head"><h2>Passive reputation lookup</h2></div><p class="muted">Only the selected indicator is sent, after explicit consent. URLs must not contain private tokens or data. No email or file uploads.</p><form id="lookup-form" class="stack">
+    <label>Provider<select id="provider"><option value="virustotal">VirusTotal · file hash</option><option value="malwarebazaar">MalwareBazaar · SHA-256</option><option value="abuseipdb">AbuseIPDB · public IP</option><option value="urlhaus">URLhaus · URL lookup</option><option value="urlscan">urlscan.io · historical domain search</option></select></label>
+    <label>Indicator type<select id="lookup-type"><option>sha256</option><option>sha1</option><option>md5</option><option>ip</option><option>url</option><option>domain</option></select></label><label>Indicator<input id="lookup-value" required placeholder="File hash, IP, URL or domain" maxlength="4096"></label>
+    <label class="check"><input type="checkbox" id="lookup-consent" required> I approve sending this indicator to the selected provider.</label><button type="submit" class="primary">Look up indicator</button><div id="lookup-result" aria-live="polite"></div>
+  </form></div>
+</section>
+<section id="models" class="page hidden"></section><footer>MailEvidence · Investigative findings are advisory. Do not open or execute suspicious attachments.</footer>
+</main>
+</div>
+<script src="/static/app.js" defer></script>
+</body></html>

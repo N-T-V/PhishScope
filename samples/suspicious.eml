@@ -1,0 +1,14 @@
+From: "Example Bank bank.example" <notice@example.invalid>
+Reply-To: different@example.net
+To: analyst@example.org
+Date: Tue, 1 Dec 2026 10:00:00 +0000
+Subject: Lab simulation - urgent account review
+Message-ID: <simulation-1@example.invalid>
+Authentication-Results: gateway.example.org; spf=fail; dkim=fail; dmarc=fail
+Received: from server.example.invalid ([192.0.2.42]) by gateway.example.org; Tue, 1 Dec 2026 10:00:00 +0000
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+
+<html><body><p>This is an inert educational fixture. Verify your account.</p>
+<p><a href="https://destination.invalid/review">https://bank.example/review</a></p>
+</body></html>

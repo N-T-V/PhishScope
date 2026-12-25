@@ -1,0 +1,2 @@
+type,value,source,verdict,detail
+domain,destination.invalid,synthetic-demo,malicious,Reserved test domain for demonstrating local feed matching only

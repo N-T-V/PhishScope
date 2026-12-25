@@ -1,0 +1,8 @@
+# 2.0.0 · Release candidate
+
+- The dashboard adds saved light/dark themes, shared-indicator groups, a case activity log, provider budgets and lookup history, case-level selected lookups, verification messages and contribution labels.
+- PDF action traversal uses a bounded object walk in deep mode. Bare words score zero. VBA filename hints are separate from macro reports. Added archive nesting and PE permissions checks, payment language, authentication conflicts, QR/OCR/PDF attribution and three YARA heuristics. These are review signals.
+- Duplicate rule weights are capped. Known supporting marker rules remain visible at zero points. Scanner errors are separated from negative results. Score contributions sum to the capped score. Confidence labels describe the source of evidence, not statistical probabilities.
+- Provider-specific expiry, timestamped history, stale-result handling and optional MalwareBazaar hash lookup. A fresh no-data or missing response retires that provider's current match. An outage does not erase existing matches. Refresh the case to apply changes. Imported feeds require manual freshness review.
+- PDF review priorities and page numbers, HTML score contributions, additional JSONL fields, selected original MSG headers, capped per-poll IMAP processing volume, single concurrent web ingestion and a 90-second soft budget for starting new deep attachment scans per message. Scanner subprocesses inherit a restricted environment.
+- Configurable on-demand local Ollama assistant with lexical playbook retrieval. Opt-in TF-IDF classifier training and inference without pickle. See UPGRADE_GUIDE.md.

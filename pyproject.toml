@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=65"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mailevidence"
+version = "3.0.0"
+description = "Local-first defensive email threat investigation workbench"
+requires-python = ">=3.10"
+dependencies = ["fastapi>=0.110,<1","uvicorn>=0.27,<1","python-multipart>=0.0.9,<1","httpx>=0.27,<1","reportlab>=4,<5"]
+
+[project.optional-dependencies]
+forensics = ["extract-msg>=0.48","dkimpy>=1.1","dnspython>=2.6","oletools>=0.60","pefile>=2023.2.7","pypdf>=4","Pillow>=10","python-magic>=0.4"]
+ml = ["scikit-learn>=1.4"]
+test = ["httpx>=0.27,<1"]
+
+[project.scripts]
+mailevidence = "mailevidence.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["mailevidence*"]
+
+[tool.setuptools.package-data]
+mailevidence = ["static/*","rules/*.yar","playbook.json"]

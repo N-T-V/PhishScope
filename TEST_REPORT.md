@@ -1,0 +1,5 @@
+# 2.0 verification record
+
+The development environment used Python 3.12 on Linux. All 49 unit and integration tests passed, including the updated Office expectation and 13 new tests. Synthetic tests cover stale verdicts, model fitting and scoring, mocked assistant answers, campaign data, QR source attribution, a harmless PDF title and an inert PDF action dictionary. A real local HTTP run imported both EML samples, verified evidence and exported all five formats. Node syntax and a simulated DOM rendering check covered navigation, themes and case panels.
+
+The Chromium binary was unavailable. The optional checks/browser.py smoke test needs Playwright and local Chromium. Run from the project root with BROWSER_PATH set to the browser executable. It uses temporary cases on port 18975. Live rendering, third-party network services, native scanner binaries, mailboxes, Docker and Ollama were not verified in this build. Python 3.14 was added to CI but has not been run here. Starlette emits a TestClient deprecation warning in the development environment. No detection accuracy claim follows from these tests.
